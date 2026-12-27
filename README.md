@@ -4,7 +4,13 @@ Toryn is the Syntoric character: a kind-eyed guardian made of light, drawn live 
 
 Toryn and its villains are fiction. The full story is at [syntoric.com/toryn](https://syntoric.com/toryn).
 
-## Run
+Live: https://syntoric.github.io/syntoric-toryn/
+
+## Deploy
+
+GitHub Pages serves the root of `main`. Every push to `main` goes live, usually within a minute or two. Keep file paths relative, because the site lives under `/syntoric-toryn/`.
+
+## Run locally
 
     python3 -m http.server 8000
 
