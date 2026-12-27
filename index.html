@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Meet Toryn</title>
+<meta name="description" content="Toryn, the Syntoric character: a kind-eyed guardian made of light, drawn live in 3D, with its story, its ten states and nine bad AIs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* One dark world: the character is made of light. Full-width stage, then 1180px column in bands. */
+:root{color-scheme:dark;--bg:#070a14;--p:#0e1428;--ink:#f3f6ff;--dim:#aeb9d8;--line:#27335e;--c:#22d3ee;--hot:#ff8073;--display:Sora,"Avenir Next",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+.w{max-width:1180px;margin:auto;padding:0 20px}section{padding:56px 0}.band{background:var(--p)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}h3{font-size:18px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:66ch;color:var(--dim)}b{color:var(--ink);font-weight:600}a{color:#8be9f7}
+ul{margin:0;padding-left:20px;color:var(--dim)}li{margin:6px 0}
+.stage{position:relative;height:min(74vh,700px);min-height:470px;background:radial-gradient(60% 70% at 50% 45%,#16224d,#070a14 76%);transition:background .4s;overflow:hidden}
+.stage.light{background:radial-gradient(60% 70% at 50% 45%,#fff,#dbe4f7)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{z-index:1;position:absolute;left:0;right:0;top:22px;pointer-events:none}
+.cap strong{font:700 clamp(24px,3vw,34px)/1.1 var(--display);display:block}.cap span{color:var(--dim);display:block;max-width:36ch;margin-top:6px}
+.light .cap strong{color:#0b1330}.light .cap span{color:#3a4568}
+.row{display:flex;flex-wrap:wrap;gap:8px}.ctl{padding-top:16px;display:grid;gap:10px}
+button{font:500 15px var(--body);min-height:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);background:var(--p);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--c)}button[aria-pressed=true]{background:var(--c);color:#04222a;border-color:var(--c)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px}
+.gal{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 24px;margin-top:24px}
+.gal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cell{aspect-ratio:1.25;border-radius:18px;background:radial-gradient(#1a1630,#0a0d1c 78%);margin-bottom:12px}
+.gal p{font-size:15px;margin:0}
+.sz{display:flex;flex-wrap:wrap;align-items:end;gap:26px;margin-top:20px}.sz div{text-align:center;font-size:14px;color:var(--dim)}.sz svg{display:block;margin:0 auto 6px}
+.lt{background:#eef3ff;border-radius:14px;padding:16px 20px}.lt div{color:#3a4568}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-top:1px solid var(--line);color:var(--dim)}th{color:var(--ink);font-weight:600}td:first-child{color:var(--ink)}
+@media(max-width:600px){table{min-width:560px}.cap span{font-size:15px}}
+.night{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 40px}.night li{margin:0}.night .time{color:var(--c);font-weight:600;margin:0}.real{border-left:2px solid var(--c);padding-left:14px;font-size:15px}
+.nogl{position:absolute;inset:auto 0 42%;margin:auto;padding:0 24px;max-width:46ch;text-align:center;color:var(--dim)}.light .nogl{color:#3a4568}
+</style></head><body>
+<div class="stage" id="stage"><canvas id="gl" role="img" aria-label="Toryn, a floating guardian with two kind glowing eyes and the Syntoric mark on its chest, working with rings of light, acting out the selected state in 3D"></canvas><div class="cap" aria-live="polite"><div class="w"><strong id="st">Idle</strong><span id="sd"></span></div></div></div>
+<div class="w ctl"><div class="row" id="states"></div><div class="row"><button id="story" aria-pressed="false">Play the defence story</button><button id="light" aria-pressed="false">Light background</button><button id="turn">Turn to next side</button><button id="pause" aria-pressed="false">Pause</button></div></div>
+
+<section><div class="w two"><div><h1>Meet Toryn</h1><p>Every system draws a line around what it trusts, and every line has a gap. Toryn began as the line that noticed its own gap and closed it.</p><p>Toryn and its villains are made up. The security ideas behind them are not, so each part of the story ends with what is true. The full illustrated story is at <a href="https://syntoric.com/toryn">syntoric.com/toryn</a>.</p></div>
+<div><h2>The line that learned to stand up</h2><p>In the beginning Toryn was only a line: a thin loop of light drawn around a few small systems, with a rule to keep. This side is ours. That side is not.</p><p>One night the line noticed that it did not quite meet. It was a very small gap, and nobody had asked about it. The line closed it anyway, and then, because it could not stop wondering, went to look for others.</p><p>It has been looking ever since. In time it learned to stand up and to have a face, so that people walking past late at night would know someone was on watch.</p><p>The name comes from the middle of Syn-tor-ic. Say it "TOR-in". Toryn is an "it", and does not mind.</p></div></div></section>
+
+<section class="band"><div class="w"><h2>The night of the Lockpick</h2><p>Six short scenes, from twenty to two until just after three in the morning.</p><ol class="night">
+<li><p class="time">1:40 am</p><h3>The harbour is quiet</h3><p>The city sleeps on the edge of the water. Every lit window is a system somebody depends on: a shop, a clinic, a school timetable.</p><p>Toryn floats above them and widens its rings. It looks at each light in turn, then starts again. It likes this part. Nothing happens, and nothing happening is the point.</p><p class="real"><b>Behind the story.</b> Most security work is this dull. Syntoric runs its checks on demand or on a schedule, across the cloud accounts, code and applications a team connects.</p></li>
+<li><p class="time">2:12 am</p><h3>Something tries a door</h3><p>One light flickers. Down by the water is a thing shaped like a key, moving in jerks. It tries a door, waits, and tries the next. It remembers which ones gave a little.</p><p>Toryn knows the shape. The Lockpick. It did not break anything to get this far. Somebody left a key in an old piece of code two years ago and forgot about it.</p><p class="real"><b>Behind the story.</b> Keys do get left in code, and old copies stay in its history. In Syntoric, checks and vulnerability data find problems like that, not the AI.</p></li>
+<li><p class="time">2:14 am</p><h3>Look before you leap</h3><p>A louder guardian would have sounded every alarm in the city. Toryn slides a row of lenses over the key and reads it instead. Is it real? Is it still live? What could it open?</p><p>"You are real," it says at last. "And you open more than you should."</p><p class="real"><b>Behind the story.</b> Not every warning matters. Where a team turns it on, AI review says whether a code or application finding looks real, looks like noise or needs a closer look, and why.</p></li>
+<li><p class="time">2:15 am</p><h3>Three rings</h3><p>The Lockpick runs for the gap between two rings. The gap closes. It runs for the next one. That closes too.</p><p>There is no blow and no blast. With each ring the red fades a little, until the key simply hangs there, grey and harmless, out of doors to try.</p><p class="real"><b>Behind the story.</b> This is the most invented scene here. No light show stops an attacker. Real containment is a short list of plain jobs, such as switching off the key, and people do them.</p></li>
+<li><p class="time">2:20 am</p><h3>Someone has to decide</h3><p>Toryn wakes the engineer on call, as gently as anyone can at that hour. "This key was left in old code. It still works. Here is what it opens, and here is a fix I have written. Would you read it?"</p><p>The engineer reads it twice, changes one line, and asks a colleague to look as well. Toryn waits. Of all the things it knows how to do, it is proudest of this one.</p><p class="real"><b>Behind the story.</b> This part is close to life. Syntoric AI drafts a fix, a second person approves it, and the team applies it. Syntoric never changes a customer's cloud.</p></li>
+<li><p class="time">3:05 am</p><h3>The lights come back</h3><p>The old key is switched off and a new one is made, kept where keys belong this time. One by one the dark windows light up again.</p><p>By morning nobody in the city knows there was a night at all. Toryn draws its rings in close, looks up once to see who is about, and goes back to the first light.</p><p class="real"><b>Behind the story.</b> The usual cure for a leaked key: replace it, switch the old one off, check what it was used for, and scan again.</p></li>
+</ol></div></section>
+
+<section><div class="w"><h2>Nine bad AIs</h2><p>Toryn is smooth and calm, with a face you can read. Its villains are the opposite: faceless, jagged, and always moving in snaps. Each is a real kind of trouble in costume, not a list of what Syntoric covers. <span id="watch">Watch a card for about ten seconds to see it neutralised: no blow, no blast.</span></p>
+<div class="gal" id="gal"><canvas id="gcv" aria-hidden="true"></canvas></div></div></section>
+
+<section class="band"><div class="w two"><div><h2>How Toryn behaves</h2><ul><li><b>Eyes first.</b> It looks, then turns its head, then moves its hands. You can always tell what has its attention.</li><li><b>Determined, never angry.</b> Its eyes narrow to concentrate. They never slant into a scowl.</li><li><b>Open hands.</b> It wins by catching and closing, never by hitting or shooting. Nothing harmful leaves its hands.</li><li><b>Plain words.</b> Short sentences, evidence first, and it says when it is not sure. The last word belongs to a person.</li></ul></div>
+<div><h2>Small sizes use the face</h2><p>Small sizes drop the arms and body and keep the face inside a thin ring. The Syntoric mark stays a separate logo and is never mixed into the face.</p><div class="sz" id="sz"></div></div></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="threats.js"></script>
+<script src="figure.js"></script>
+<script src="stage.js"></script>
+</body></html>
